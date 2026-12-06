@@ -1,0 +1,302 @@
+{
+  "meta": {
+    "title": "Tenali Rama: Wit of Vijayanagara",
+    "chapter": "Chapter 1 - The Door of Wit",
+    "note": "Original dialogue inspired by public-domain Tenali Rama folk tales. Portable data: the same file can drive UE5, any other engine, or a future localization pipeline."
+  },
+  "conversations": {
+    "GateGuard": {
+      "startNode": "gate_intro",
+      "nodes": {
+        "gate_intro": {
+          "speaker": "Gate Guard Bhima",
+          "line": "Halt! The Great Gate of Vijayanagara does not open for every hungry bard. State your business.",
+          "choices": [
+            { "text": "I am Tenali Rama, poet, come to see the City of Victory.", "next": "gate_poet", "wit": 5, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": false },
+            { "text": "A gate that keeps out poets keeps in only silence, guard.", "next": "gate_wit", "wit": 12, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": false },
+            { "text": "Step aside, or I shall compose an ode to your laziness.", "next": "gate_tease", "wit": 8, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": false },
+            { "text": "I hold a Court Token, earned honestly.", "next": "gate_pass", "wit": 15, "minWit": 0, "requireFlag": "CourtToken", "setFlag": "GuardConvinced", "ends": false }
+          ]
+        },
+        "gate_poet": {
+          "speaker": "Gate Guard Bhima",
+          "line": "Poets are two a paisa in this city. The palace quarter opens only to a Court Token.",
+          "choices": [
+            { "text": "And where does a poor poet earn one?", "next": "gate_tokeninfo", "wit": 3, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": false },
+            { "text": "...I shall return.", "next": "", "wit": 0, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": true }
+          ]
+        },
+        "gate_wit": {
+          "speaker": "Gate Guard Bhima",
+          "line": "Silence! ...Hmph. You have a tongue sharpened on a whetstone, poet. But wit pays no tolls. The inner quarter costs one Court Token.",
+          "choices": [
+            { "text": "Where does one earn such a token?", "next": "gate_tokeninfo", "wit": 3, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": false }
+          ]
+        },
+        "gate_tease": {
+          "speaker": "Gate Guard Bhima",
+          "line": "Compose it and I'll have you flogged with it. A Court Token, poet - earn one in the Great Bazaar.",
+          "choices": [
+            { "text": "Where does one earn such a token?", "next": "gate_tokeninfo", "wit": 0, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": false }
+          ]
+        },
+        "gate_tokeninfo": {
+          "speaker": "Gate Guard Bhima",
+          "line": "Merchant Meenakshi of the silk row holds one. Word is she has a problem heavier than her scales.",
+          "choices": [
+            { "text": "Thank you, guard. I shall go and be heavy on her behalf.", "next": "", "wit": 5, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": true }
+          ]
+        },
+        "gate_pass": {
+          "speaker": "Gate Guard Bhima",
+          "line": "By the stars... Meenakshi's own token! Pass, Tenali Rama. And mind you - the Chamberlain likes neither poets nor surprises.",
+          "choices": [
+            { "text": "No surprises. Only the truth - which surprises everyone.", "next": "", "wit": 10, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": true }
+          ]
+        }
+      }
+    },
+    "Meenakshi": {
+      "startNode": "shop_intro",
+      "nodes": {
+        "shop_intro": {
+          "speaker": "Meenakshi the Silk Merchant",
+          "line": "A thousand pardons, stranger, but my heart is heavier than my silk. Someone cut the queen's wedding sari from my loom in the night!",
+          "choices": [
+            { "text": "Then let me be your scales, devi. Who was near your loom?", "next": "mystery_start", "wit": 5, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": false },
+            { "text": "I only came for a Court Token.", "next": "shop_token", "wit": 0, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": false },
+            { "text": "I am ready to name the thief.", "next": "accuse_menu", "wit": 0, "minWit": 0, "requireFlag": "ClueKesava", "setFlag": "", "ends": false }
+          ]
+        },
+        "shop_token": {
+          "speaker": "Meenakshi the Silk Merchant",
+          "line": "Then help me first, poet. The token is my thanks - if you can find the thief who took the queen's sari.",
+          "choices": [
+            { "text": "Who was near your loom last night?", "next": "mystery_start", "wit": 5, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": false }
+          ]
+        },
+        "mystery_start": {
+          "speaker": "Meenakshi the Silk Merchant",
+          "line": "Three men passed my stall at dusk: Somas the fruit seller, Nagaraju the barber, and Kesava the potter. Speak with them all - and watch their words, not their faces.",
+          "choices": [
+            { "text": "I will return with the truth.", "next": "", "wit": 5, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": true }
+          ]
+        },
+        "accuse_menu": {
+          "speaker": "Meenakshi the Silk Merchant",
+          "line": "Very well, poet. Name the thief - before my wrath, or my thanks.",
+          "choices": [
+            { "text": "It was Nagaraju the barber - his beard smelled of attar!", "next": "accuse_wrong", "wit": -8, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": false },
+            { "text": "It was Somas - the fruit seller saw too much.", "next": "accuse_wrong", "wit": -8, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": false },
+            { "text": "The thief is Vittala the tailor. Nagaraju only shaved him; Kesava only traded with him. The 'found silk' on the potter's kerchief came from the queen's sari - and shears, not knives, cut my loom.", "next": "accuse_right", "wit": 30, "minWit": 0, "requireFlag": "", "setFlag": "CourtToken", "ends": false },
+            { "text": "Devi, I shall name the thief AND his motive: a poor tailor wearing a rich man's cast-offs. Your sari returns before moonrise - that is a poet's promise.", "next": "accuse_right", "wit": 40, "minWit": 60, "requireFlag": "", "setFlag": "CourtToken", "ends": false }
+          ]
+        },
+        "accuse_wrong": {
+          "speaker": "Meenakshi the Silk Merchant",
+          "line": "Wrong, poet! That man has wept at my stall for his mother's debts. Think again - and question them ALL before you swing my name through the bazaar.",
+          "choices": [
+            { "text": "Forgive the haste of a sharpened tongue. I shall dig deeper.", "next": "", "wit": 0, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": true }
+          ]
+        },
+        "accuse_right": {
+          "speaker": "Meenakshi the Silk Merchant",
+          "line": "Vittala the tailor... of course - nervous hands, fresh kerchief, and shears that cut silk like thought! By Hanuman, you are sharper than my best blade. Here - my Court Token. The palace will open for you.",
+          "choices": [
+            { "text": "And a sari for a sari's worth of wit. The City of Victory is generous.", "next": "", "wit": 10, "minWit": 0, "requireFlag": "", "setFlag": "SilkThiefExposed", "ends": true }
+          ]
+        }
+      }
+    },
+    "FruitSeller": {
+      "startNode": "somas_intro",
+      "nodes": {
+        "somas_intro": {
+          "speaker": "Somas the Fruit Seller",
+          "line": "Sweet mangoes! Sweet mangoes! ...You ask about the merchant's loom? I saw the barber by her stall at dusk, fussing with a bundle wrapped in fine silk.",
+          "choices": [
+            { "text": "The barber, you say. What else did you see?", "next": "somas_2", "wit": 5, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": false }
+          ]
+        },
+        "somas_2": {
+          "speaker": "Somas the Fruit Seller",
+          "line": "I swear by my mangoes! He had attar on his beard too - or was that my perfume? I sell fruit, not clues, friend!",
+          "choices": [
+            { "text": "Fruit, clues - all things ripen in their season. Farewell.", "next": "", "wit": 5, "minWit": 0, "requireFlag": "", "setFlag": "ClueSomas", "ends": true }
+          ]
+        }
+      }
+    },
+    "Barber": {
+      "startNode": "nagaraju_intro",
+      "nodes": {
+        "nagaraju_intro": {
+          "speaker": "Nagaraju the Barber",
+          "line": "A shave, sir? Half a paisa! ...The queen's sari? I never touched it! I have been poor since Tuesday.",
+          "choices": [
+            { "text": "Peace, barber. I ask what you saw, not what you stole.", "next": "nagaraju_2", "wit": 5, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": false }
+          ]
+        },
+        "nagaraju_2": {
+          "speaker": "Nagaraju the Barber",
+          "line": "Silk? I couldn't buy silk with a month of shavings. The only gentleman I served yesterday was Vittala the tailor - twice, poor man. He was nervous about something.",
+          "choices": [
+            { "text": "Twice-shaved and nervous. Thank you, that is worth more than a shave.", "next": "", "wit": 5, "minWit": 0, "requireFlag": "", "setFlag": "ClueNagaraju", "ends": true }
+          ]
+        }
+      }
+    },
+    "Potter": {
+      "startNode": "kesava_intro",
+      "nodes": {
+        "kesava_intro": {
+          "speaker": "Kesava the Potter",
+          "line": "Pots! Fresh pots! ...Hm? Oh. Oh dear. I fear I have traded in stolen goods, friend.",
+          "choices": [
+            { "text": "Then unburden your conscience - I am a poet; we collect such things.", "next": "kesava_2", "wit": 5, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": false }
+          ]
+        },
+        "kesava_2": {
+          "speaker": "Kesava the Potter",
+          "line": "Vittala the tailor gave me a silk kerchief for three of my best pots. He called it 'found silk' and laughed like a man who did not wish to be asked twice.",
+          "choices": [
+            { "text": "'Found silk.' The tailor's shears, the merchant's loss. Be at peace, potter - I will untangle this thread.", "next": "", "wit": 5, "minWit": 0, "requireFlag": "", "setFlag": "ClueKesava", "ends": true }
+          ]
+        }
+      }
+    },
+    "Chamberlain": {
+      "startNode": "chamber_intro",
+      "nodes": {
+        "chamber_intro": {
+          "speaker": "Chamberlain Timma",
+          "line": "No one enters the royal court without answering me. Riddle me this, stranger: what can you keep, even after you have given it away?",
+          "choices": [
+            { "text": "Your word - kept even when given.", "next": "chamber_correct", "wit": 25, "minWit": 0, "requireFlag": "", "setFlag": "PalaceRiddleSolved", "ends": false },
+            { "text": "Gold - though gold slips through the fingers.", "next": "chamber_wrong", "wit": -5, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": false },
+            { "text": "A name, if it is honored.", "next": "chamber_half", "wit": 5, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": false }
+          ]
+        },
+        "chamber_correct": {
+          "speaker": "Chamberlain Timma",
+          "line": "Ha! Your word - kept even when given. The King tests all who enter. May your tongue be as quick inside as it is out here.",
+          "choices": [
+            { "text": "The King will find my tongue well-fed and quick.", "next": "", "wit": 5, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": true }
+          ]
+        },
+        "chamber_wrong": {
+          "speaker": "Chamberlain Timma",
+          "line": "Wrong. Gold leaves the hand and never returns. Think again, and do not embarrass yourself twice.",
+          "choices": [
+            { "text": "Only a fool embarrasses himself the same way twice. I will think differently.", "next": "", "wit": 0, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": true }
+          ]
+        },
+        "chamber_half": {
+          "speaker": "Chamberlain Timma",
+          "line": "Pretty, but not the answer. A name can be lost to dishonor. Try again.",
+          "choices": [
+            { "text": "Then I shall try again - riddles deserve more than one visit.", "next": "", "wit": 0, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": true }
+          ]
+        }
+      }
+    },
+    "King": {
+      "startNode": "king_intro",
+      "nodes": {
+        "king_intro": {
+          "speaker": "Emperor Krishnadevaraya",
+          "line": "So - the poet the Chamberlain let through. Vijayanagara crowns no flatterers. I ask three questions; answer with your wit, and stay in my court.",
+          "choices": [
+            { "text": "I am ready, Majesty. Truth is my only gift - and my only claim.", "next": "king_q1", "wit": 5, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": false }
+          ]
+        },
+        "king_q1": {
+          "speaker": "Emperor Krishnadevaraya",
+          "line": "First: what is the sweetest thing in the world?",
+          "choices": [
+            { "text": "The mangoes of your orchards, Majesty.", "next": "king_retry1", "wit": 0, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": false },
+            { "text": "A mother's milk - the first sweetness that never quite leaves us.", "next": "king_q2", "wit": 15, "minWit": 0, "requireFlag": "", "setFlag": "Riddle1Solved", "ends": false },
+            { "text": "Victory, Majesty.", "next": "king_retry1", "wit": -5, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": false }
+          ]
+        },
+        "king_retry1": {
+          "speaker": "Emperor Krishnadevaraya",
+          "line": "Sweet words, poet - but a courtier who flatters is a mirror with a crack. Think again.",
+          "choices": [
+            { "text": "A cracked mirror still shows the truth from an angle. Let me answer anew.", "next": "king_q1", "wit": 0, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": true }
+          ]
+        },
+        "king_q2": {
+          "speaker": "Emperor Krishnadevaraya",
+          "line": "Then tell me: what is the greatest wealth a man can own?",
+          "choices": [
+            { "text": "The gold of Anegondi.", "next": "king_retry2", "wit": -5, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": false },
+            { "text": "Contentment - the wealth no thief can carry off.", "next": "king_q3", "wit": 15, "minWit": 0, "requireFlag": "", "setFlag": "Riddle2Solved", "ends": false },
+            { "text": "The wealth that makes others wealthy: a kind word, spent daily.", "next": "king_q3", "wit": 20, "minWit": 50, "requireFlag": "", "setFlag": "Riddle2Solved", "ends": false }
+          ]
+        },
+        "king_retry2": {
+          "speaker": "Emperor Krishnadevaraya",
+          "line": "Every conqueror thinks so - until the treasury burns. Think again.",
+          "choices": [
+            { "text": "Then let me weigh wealth again - on better scales this time.", "next": "king_q2", "wit": 0, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": true }
+          ]
+        },
+        "king_q3": {
+          "speaker": "Emperor Krishnadevaraya",
+          "line": "And the last: who is the bravest man in all Vijayanagara?",
+          "choices": [
+            { "text": "Yourself, Majesty.", "next": "king_retry3", "wit": -5, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": false },
+            { "text": "Your general, who has never lost a battle.", "next": "king_retry3", "wit": 0, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": false },
+            { "text": "The man who speaks an unwelcome truth to his king, knowing it may cost his head.", "next": "king_final", "wit": 25, "minWit": 40, "requireFlag": "", "setFlag": "Riddle3Solved", "ends": false },
+            { "text": "The man who admits his fear in the dark - and rides out anyway.", "next": "king_final", "wit": 25, "minWit": 25, "requireFlag": "", "setFlag": "Riddle3Solved", "ends": false }
+          ]
+        },
+        "king_retry3": {
+          "speaker": "Emperor Krishnadevaraya",
+          "line": "Flattery is not courage, poet. And borrowed courage belongs to another man. Again.",
+          "choices": [
+            { "text": "Then let me borrow no one's courage - only my own words.", "next": "king_q3", "wit": 0, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": true }
+          ]
+        },
+        "king_final": {
+          "speaker": "Emperor Krishnadevaraya",
+          "line": "You answered not as a courtier, but as a mind. Tenali Rama - stay. Be my wit, my mirror, and my conscience. Vijayanagara will test you again.",
+          "choices": [
+            { "text": "I accept, Majesty - on one condition: my words will always be true, even when they are not sweet.", "next": "", "wit": 40, "minWit": 0, "requireFlag": "", "setFlag": "KingsTrialPassed", "ends": true }
+          ]
+        }
+      }
+    },
+    "Priest": {
+      "startNode": "priest_intro",
+      "nodes": {
+        "priest_intro": {
+          "speaker": "Chief Priest Raghavacharya",
+          "line": "Another wandering poet? The court is a temple of order, not a stage for street jesters. I shall be watching you, stranger.",
+          "choices": [
+            { "text": "Then watch closely, holy one - you may learn something.", "next": "priest_2", "wit": 8, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": false },
+            { "text": "As you say, holy one.", "next": "", "wit": 0, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": true }
+          ]
+        },
+        "priest_2": {
+          "speaker": "Chief Priest Raghavacharya",
+          "line": "...Hmph. Bhima should never have let a tongue like that past the gate.",
+          "choices": [
+            { "text": "Tongues pass where wheels of oiled politeness cannot, holy one.", "next": "", "wit": 8, "minWit": 0, "requireFlag": "", "setFlag": "", "ends": true }
+          ]
+        }
+      }
+    },
+    "Citizen": {
+      "startNode": "citizen_intro",
+      "nodes": {
+        "citizen_intro": {
+          "speaker": "Citizen of Vijayanagara",
+          "line": "Grain is up again - they blame the King's new market decree. Still, better hungry days in the City of Victory than full ones anywhere else!",
+          "choices": []
+        }
+      }
+    }
+  }
+}

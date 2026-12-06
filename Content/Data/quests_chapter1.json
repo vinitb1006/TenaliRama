@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "chapter": "Chapter 1 - The Door of Wit",
+    "note": "Portable quest data. Objectives run in order; Trigger = ATRQuestTrigger tag, StoryFlag = flag raised by dialogue, Talk = talking to the NPC."
+  },
+  "quests": [
+    {
+      "id": "Q_Main_01",
+      "title": "The Door of Wit",
+      "summary": "A penniless poet arrives at the gates of Vijayanagara. The court of Emperor Krishnadevaraya opens for no flatterer - only for wit.",
+      "completionFlag": "Chapter1Complete",
+      "objectives": [
+        { "id": "obj_reach_gates", "type": "trigger", "target": "GatesReached", "text": "Arrive at the Great Gate of Vijayanagara.", "optional": false },
+        { "id": "obj_earn_token", "type": "storyflag", "target": "CourtToken", "text": "The palace quarter costs a Court Token. Earn one in the Great Bazaar - merchant Meenakshi has a problem.", "optional": false },
+        { "id": "obj_pass_guard", "type": "storyflag", "target": "GuardConvinced", "text": "Show Guard Bhima your Court Token and pass into the palace quarter.", "optional": false },
+        { "id": "obj_reach_courtyard", "type": "trigger", "target": "PalaceCourtyard", "text": "Cross the palace courtyard to the royal court.", "optional": false },
+        { "id": "obj_chamberlain_riddle", "type": "storyflag", "target": "PalaceRiddleSolved", "text": "Answer Chamberlain Timma's riddle at the court doors.", "optional": false },
+        { "id": "obj_kings_trial", "type": "storyflag", "target": "KingsTrialPassed", "text": "Face Emperor Krishnadevaraya's Three Questions - and answer as a mind, not a courtier.", "optional": false }
+      ]
+    }
+  ]
+}
